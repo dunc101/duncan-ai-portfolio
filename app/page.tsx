@@ -1,65 +1,144 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Hero */}
+      <section className="mx-auto max-w-6xl px-6 pt-24 pb-20 text-center">
+        <p className="text-blue-500 font-medium text-sm mb-4 tracking-wide uppercase">
+          AI Consulting & Automation
+        </p>
+        <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight mb-6">
+          Your business runs on AI.
+          <br />
+          <span className="text-neutral-500">Let us build it.</span>
+        </h1>
+        <p className="text-neutral-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+          We design, build, and deploy custom AI agents and automations that
+          save you time, cut costs, and scale your operations — without the
+          enterprise price tag.
+        </p>
+        <div className="flex gap-4 justify-center">
+          <Link
+            href="/roi"
+            className="bg-blue-600 hover:bg-blue-500 text-white font-medium px-8 py-3 rounded-lg transition-colors"
+          >
+            Calculate Your Savings
+          </Link>
+          <Link
+            href="/services"
+            className="border border-neutral-700 hover:border-neutral-500 text-neutral-300 font-medium px-8 py-3 rounded-lg transition-colors"
+          >
+            View Services
+          </Link>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="border-t border-neutral-800 py-20 px-6">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold text-center mb-16">How It Works</h2>
+          <div className="grid md:grid-cols-3 gap-12">
+            {[
+              {
+                step: "01",
+                title: "Assessment",
+                desc: "We audit your operations, identify AI opportunities, and build a roadmap ranked by ROI.",
+              },
+              {
+                step: "02",
+                title: "Implementation",
+                desc: "We build custom AI agents and automations tailored to your exact workflows.",
+              },
+              {
+                step: "03",
+                title: "Optimization",
+                desc: "Ongoing tuning, new use cases, and support as your AI capabilities mature.",
+              },
+            ].map((item) => (
+              <div key={item.step} className="text-center">
+                <div className="text-blue-500 text-5xl font-bold mb-4 opacity-30">
+                  {item.step}
+                </div>
+                <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
+                <p className="text-neutral-400 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="border-t border-neutral-800 py-20 px-6">
+        <div className="mx-auto max-w-6xl grid md:grid-cols-4 gap-8 text-center">
+          {[
+            { stat: "73%", label: "Avg Process Time Reduction" },
+            { stat: "$47K", label: "Avg Annual Savings Per Client" },
+            { stat: "10x", label: "ROI on Consulting Investment" },
+            { stat: "90 days", label: "Average Time to Full Deployment" },
+          ].map((item) => (
+            <div key={item.label}>
+              <div className="text-4xl font-bold text-blue-500 mb-2">
+                {item.stat}
+              </div>
+              <div className="text-neutral-400 text-sm">{item.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Who We Help */}
+      <section className="border-t border-neutral-800 py-20 px-6">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Who We Help
+          </h2>
+          <p className="text-neutral-400 text-center mb-12 max-w-xl mx-auto">
+            Small and mid-size businesses who know AI can help but don't have
+            the internal expertise to make it happen.
           </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { icon: "⚖️", name: "Law Firms", use: "Document review, research, client intake" },
+              { icon: "🏥", name: "Healthcare", use: "Scheduling, billing, documentation" },
+              { icon: "🏠", name: "Real Estate", use: "Lead qualification, market analysis" },
+              { icon: "🛒", name: "E-commerce", use: "Support, inventory, personalization" },
+              { icon: "📊", name: "Financial Services", use: "Compliance, reporting, analysis" },
+              { icon: "🏭", name: "Manufacturing", use: "Quality control, forecasting" },
+              { icon: "📣", name: "Marketing Agencies", use: "Content, campaigns, analytics" },
+              { icon: "💼", name: "Professional Services", use: "Automation, research, intake" },
+            ].map((item) => (
+              <div
+                key={item.name}
+                className="bg-neutral-900 border border-neutral-800 rounded-xl p-6 hover:border-neutral-700 transition-colors"
+              >
+                <div className="text-2xl mb-3">{item.icon}</div>
+                <h3 className="font-semibold mb-1">{item.name}</h3>
+                <p className="text-neutral-500 text-sm">{item.use}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      {/* CTA */}
+      <section className="border-t border-neutral-800 py-20 px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-bold mb-4">
+            Ready to see what AI can do for your business?
+          </h2>
+          <p className="text-neutral-400 mb-8">
+            Start with a free ROI calculation. Enter your numbers, see your
+            potential savings in 60 seconds.
+          </p>
+          <Link
+            href="/roi"
+            className="inline-block bg-blue-600 hover:bg-blue-500 text-white font-medium px-8 py-3 rounded-lg transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Calculate Your ROI
+          </Link>
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
